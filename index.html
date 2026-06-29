@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVTODROM — автомобили с пробегом и без</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="#" class="logo" aria-label="AVTODROM — главная">
+      <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
+        <path d="M4 20 L8 11 C9 9 10.5 8 13 8 H19 C21.5 8 23 9 24 11 L28 20" stroke="#D6FF3F" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="2" y="20" width="28" height="6" rx="1" stroke="#C9CDD2" stroke-width="2"/>
+        <circle cx="9" cy="26" r="2.4" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="1.6"/>
+        <circle cx="23" cy="26" r="2.4" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="1.6"/>
+      </svg>
+      AVTODROM
+    </a>
+    <nav class="main-nav">
+      <a href="#catalog">Каталог</a>
+      <a href="#how">Как купить</a>
+      <a href="#why">Почему мы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="topbar-actions">
+      <a href="tel:+74951234567" class="tel-link">
+        <span>Звонок по РФ бесплатно</span>
+        +7 (495) 123-45-67
+      </a>
+      <a href="#catalog" class="btn-cta">Каталог</a>
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="padding-bottom:0;">
+  <canvas id="hero-canvas" class="hero-bg-canvas" aria-hidden="true"></canvas>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">512 автомобилей в наличии · Москва и СПб</div>
+        <h1>Машина,<br>которую <em>проверили</em><br>до винтика</h1>
+        <p class="hero-sub">87 пунктов диагностики, реальный пробег и юридическая чистота на каждый автомобиль каталога. Без скрытых дефектов и историй из прошлого.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-cta lg">Смотреть каталог</a>
+          <a href="#how" class="btn-ghost">Как проходит сделка</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b class="mono" data-count-to="512">0</b><span>авто в наличии</span></div>
+          <div class="stat"><b class="mono" data-count-to="87">0</b><span>пунктов проверки</span></div>
+          <div class="stat"><b class="mono"><span data-count-to="14">0</span>&nbsp;дней</b><span>гарантия обмена</span></div>
+        </div>
+      </div>
+
+      <!-- ============ HERO SLIDER ============ -->
+      <div class="hero-visual">
+        <div class="slider" tabindex="0" aria-roledescription="карусель" aria-label="Подборка автомобилей">
+          <div class="slider-track-wrap">
+            <div class="slider-track">
+
+              <!-- SLIDE 1 -->
+              <div class="slider-slide is-active">
+                <div class="spec-card">
+                  <span class="spec-badge">Проверено · 87/87</span>
+                  <div class="spec-card-head">
+                    <span class="id mono">VIN · ID-04471</span>
+                    <span class="status mono">В наличии</span>
+                  </div>
+                  <div class="spec-car-stage">
+                    <svg viewBox="0 0 360 140" fill="none">
+                      <line class="speed-line" x1="0" y1="50" x2="60" y2="50" stroke-dasharray="120"/>
+                      <line class="speed-line" x1="0" y1="70" x2="40" y2="70" stroke-dasharray="120"/>
+                      <line class="speed-line" x1="0" y1="90" x2="55" y2="90" stroke-dasharray="120"/>
+                      <ellipse cx="180" cy="118" rx="150" ry="10" fill="#000" opacity="0.4"/>
+                      <g class="car-silhouette">
+                        <path d="M28 96 C30 70 55 52 90 50 L118 36 C128 30 142 27 156 27 H224 C240 27 252 31 262 40 L284 56 C312 60 332 70 336 92 L336 100 C336 106 331 110 325 110 H300" stroke="#C9CDD2" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+                        <path d="M28 96 L24 100 C22 104 24 110 30 110 H60" stroke="#C9CDD2" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M118 36 L132 50 H226 L246 38" stroke="#C9CDD2" stroke-width="1.6" stroke-linejoin="round"/>
+                        <line x1="60" y1="110" x2="300" y2="110" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="92" cy="110" r="20" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="92" cy="110" r="8" fill="#0B0D0F" stroke="#D6FF3F" stroke-width="1.6"/>
+                        <circle cx="278" cy="110" r="20" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="278" cy="110" r="8" fill="#0B0D0F" stroke="#D6FF3F" stroke-width="1.6"/>
+                        <rect x="150" y="40" width="44" height="8" rx="1" fill="#D6FF3F" opacity="0.8"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="spec-body">
+                    <div class="spec-name">
+                      <h3>Sable GT 2.0</h3>
+                      <span class="price mono">3 290 000 ₽</span>
+                    </div>
+                    <div class="spec-row">
+                      <div class="spec-cell"><b>2023</b><span>год</span></div>
+                      <div class="spec-cell"><b>18 400</b><span>км пробег</span></div>
+                      <div class="spec-cell"><b>249</b><span>л.с.</span></div>
+                      <div class="spec-cell"><b>6.1с</b><span>0–100 км/ч</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 2 -->
+              <div class="slider-slide">
+                <div class="spec-card">
+                  <span class="spec-badge">Хит продаж</span>
+                  <div class="spec-card-head">
+                    <span class="id mono">VIN · ID-03182</span>
+                    <span class="status mono">В наличии</span>
+                  </div>
+                  <div class="spec-car-stage">
+                    <svg viewBox="0 0 360 140" fill="none">
+                      <line class="speed-line" x1="0" y1="50" x2="60" y2="50" stroke-dasharray="120"/>
+                      <line class="speed-line" x1="0" y1="70" x2="40" y2="70" stroke-dasharray="120"/>
+                      <line class="speed-line" x1="0" y1="90" x2="55" y2="90" stroke-dasharray="120"/>
+                      <ellipse cx="180" cy="118" rx="150" ry="10" fill="#000" opacity="0.4"/>
+                      <g class="car-silhouette">
+                        <path d="M22 92 C24 68 48 50 80 48 L104 32 C115 25 130 22 144 22 H204 C222 22 236 27 247 38 L267 54 C295 58 315 67 319 88 L319 94 C319 100 314 104 308 104 H286" stroke="#C9CDD2" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+                        <line x1="50" y1="104" x2="286" y2="104" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="86" cy="104" r="21" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="86" cy="104" r="9" fill="#0B0D0F" stroke="#D6FF3F" stroke-width="1.6"/>
+                        <circle cx="258" cy="104" r="21" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="258" cy="104" r="9" fill="#0B0D0F" stroke="#D6FF3F" stroke-width="1.6"/>
+                        <rect x="156" y="34" width="40" height="8" rx="1" fill="#D6FF3F" opacity="0.8"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="spec-body">
+                    <div class="spec-name">
+                      <h3>Atlas X4 Crossover</h3>
+                      <span class="price mono">3 050 000 ₽</span>
+                    </div>
+                    <div class="spec-row">
+                      <div class="spec-cell"><b>2022</b><span>год</span></div>
+                      <div class="spec-cell"><b>34 700</b><span>км пробег</span></div>
+                      <div class="spec-cell"><b>211</b><span>л.с.</span></div>
+                      <div class="spec-cell"><b>7.4с</b><span>0–100 км/ч</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 3 -->
+              <div class="slider-slide">
+                <div class="spec-card">
+                  <span class="spec-badge">Электро</span>
+                  <div class="spec-card-head">
+                    <span class="id mono">VIN · ID-05509</span>
+                    <span class="status mono">В наличии</span>
+                  </div>
+                  <div class="spec-car-stage">
+                    <svg viewBox="0 0 360 140" fill="none">
+                      <line class="speed-line" x1="0" y1="50" x2="60" y2="50" stroke-dasharray="120"/>
+                      <line class="speed-line" x1="0" y1="70" x2="40" y2="70" stroke-dasharray="120"/>
+                      <line class="speed-line" x1="0" y1="90" x2="55" y2="90" stroke-dasharray="120"/>
+                      <ellipse cx="180" cy="118" rx="150" ry="10" fill="#000" opacity="0.4"/>
+                      <g class="car-silhouette">
+                        <path d="M24 94 C26 70 50 53 80 51 L106 35 C117 28 132 25 146 25 H210 C228 25 242 30 253 40 L272 55 C298 59 317 68 321 88 L321 93 C321 99 316 103 310 103 H290" stroke="#C9CDD2" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+                        <line x1="54" y1="103" x2="290" y2="103" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="88" cy="103" r="20" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="88" cy="103" r="8" fill="#0B0D0F" stroke="#D6FF3F" stroke-width="1.6"/>
+                        <circle cx="262" cy="103" r="20" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="262" cy="103" r="8" fill="#0B0D0F" stroke="#D6FF3F" stroke-width="1.6"/>
+                        <rect x="160" y="37" width="36" height="8" rx="1" fill="#D6FF3F" opacity="0.8"/>
+                        <path d="M178 50 l-7 14 h7 l-6 13" stroke="#D6FF3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="spec-body">
+                    <div class="spec-name">
+                      <h3>Vellum E1 Electric</h3>
+                      <span class="price mono">4 680 000 ₽</span>
+                    </div>
+                    <div class="spec-row">
+                      <div class="spec-cell"><b>2024</b><span>год</span></div>
+                      <div class="spec-cell"><b>4 100</b><span>км пробег</span></div>
+                      <div class="spec-cell"><b>286</b><span>л.с.</span></div>
+                      <div class="spec-cell"><b>5.0с</b><span>0–100 км/ч</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 4 -->
+              <div class="slider-slide">
+                <div class="spec-card">
+                  <span class="spec-badge">Премиум</span>
+                  <div class="spec-card-head">
+                    <span class="id mono">VIN · ID-02230</span>
+                    <span class="status mono">В наличии</span>
+                  </div>
+                  <div class="spec-car-stage">
+                    <svg viewBox="0 0 360 140" fill="none">
+                      <line class="speed-line" x1="0" y1="50" x2="60" y2="50" stroke-dasharray="120"/>
+                      <line class="speed-line" x1="0" y1="70" x2="40" y2="70" stroke-dasharray="120"/>
+                      <line class="speed-line" x1="0" y1="90" x2="55" y2="90" stroke-dasharray="120"/>
+                      <ellipse cx="180" cy="118" rx="150" ry="10" fill="#000" opacity="0.4"/>
+                      <g class="car-silhouette">
+                        <path d="M18 92 C20 64 50 44 86 42 L114 26 C126 19 142 16 158 16 H214 C232 16 247 21 258 32 L277 47 C300 51 318 62 322 84 L322 91 C322 97 317 101 311 101 H290" stroke="#C9CDD2" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+                        <line x1="50" y1="101" x2="290" y2="101" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="88" cy="101" r="21" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="88" cy="101" r="9" fill="#0B0D0F" stroke="#D6FF3F" stroke-width="1.6"/>
+                        <circle cx="262" cy="101" r="21" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="2.2"/>
+                        <circle cx="262" cy="101" r="9" fill="#0B0D0F" stroke="#D6FF3F" stroke-width="1.6"/>
+                        <rect x="166" y="28" width="36" height="8" rx="1" fill="#D6FF3F" opacity="0.8"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="spec-body">
+                    <div class="spec-name">
+                      <h3>Calder Royale 3.0</h3>
+                      <span class="price mono">7 420 000 ₽</span>
+                    </div>
+                    <div class="spec-row">
+                      <div class="spec-cell"><b>2023</b><span>год</span></div>
+                      <div class="spec-cell"><b>12 800</b><span>км пробег</span></div>
+                      <div class="spec-cell"><b>340</b><span>л.с.</span></div>
+                      <div class="spec-cell"><b>4.7с</b><span>0–100 км/ч</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="slider-controls">
+            <div class="slider-dots" role="tablist" aria-label="Выбор слайда">
+              <button class="slider-dot is-active" aria-label="Слайд 1"></button>
+              <button class="slider-dot" aria-label="Слайд 2"></button>
+              <button class="slider-dot" aria-label="Слайд 3"></button>
+              <button class="slider-dot" aria-label="Слайд 4"></button>
+            </div>
+            <div class="slider-arrows">
+              <button class="slider-arrow prev" aria-label="Предыдущий автомобиль">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="#C9CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="slider-arrow next" aria-label="Следующий автомобиль">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#C9CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">VIN-ПРОВЕРКА <b>ПРОЙДЕНА</b></span>
+      <span class="ticker-item">ЮРИДИЧЕСКАЯ ЧИСТОТА <b>ПОДТВЕРЖДЕНА</b></span>
+      <span class="ticker-item">ДИАГНОСТИКА КУЗОВА <b>87 ТОЧЕК</b></span>
+      <span class="ticker-item">ПРОБЕГ <b>СВЕРЕН ПО БАЗАМ</b></span>
+      <span class="ticker-item">ТРЕЙД-ИН <b>ЗА 1 ДЕНЬ</b></span>
+      <span class="ticker-item">ГАРАНТИЯ ОБМЕНА <b>14 ДНЕЙ</b></span>
+      <span class="ticker-item">VIN-ПРОВЕРКА <b>ПРОЙДЕНА</b></span>
+      <span class="ticker-item">ЮРИДИЧЕСКАЯ ЧИСТОТА <b>ПОДТВЕРЖДЕНА</b></span>
+      <span class="ticker-item">ДИАГНОСТИКА КУЗОВА <b>87 ТОЧЕК</b></span>
+      <span class="ticker-item">ПРОБЕГ <b>СВЕРЕН ПО БАЗАМ</b></span>
+      <span class="ticker-item">ТРЕЙД-ИН <b>ЗА 1 ДЕНЬ</b></span>
+      <span class="ticker-item">ГАРАНТИЯ ОБМЕНА <b>14 ДНЕЙ</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section id="catalog">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="tag">Каталог · обновлён сегодня</span>
+        <h2>Подборка проверенных автомобилей</h2>
+      </div>
+      <p>Каждая карточка — это реальный экземпляр на стоянке, а не фото из интернета.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-chip active">Все</button>
+      <button class="filter-chip">Седаны</button>
+      <button class="filter-chip">Кроссоверы</button>
+      <button class="filter-chip">Спорт</button>
+      <button class="filter-chip">Электро</button>
+      <button class="filter-chip">До 2 млн ₽</button>
+    </div>
+
+    <div class="car-grid">
+
+      <!-- CARD 1 -->
+      <article class="car-card reveal reveal-stagger" style="--delay:0ms;">
+        <div class="car-card-top">
+          <span class="car-tag new">Новинка</span>
+          <svg viewBox="0 0 300 130" fill="none">
+            <path d="M20 88 C22 64 44 48 74 46 L98 34 C107 29 119 26 131 26 H186 C200 26 211 30 220 38 L238 52 C262 56 278 65 281 84 L281 90 C281 95 277 99 272 99 H252" stroke="#8A9097" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="50" y1="99" x2="252" y2="99" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="78" cy="99" r="17" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="232" cy="99" r="17" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <rect x="122" y="37" width="38" height="7" rx="1" fill="#D6FF3F" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="car-card-body">
+          <h3>Korvel SE Sedan</h3>
+          <div class="sub mono">2024 · АКПП · Бензин</div>
+          <div class="car-specs-mini">
+            <span>9 200 км</span>
+            <span>177 л.с.</span>
+            <span>1 владелец</span>
+          </div>
+          <div class="car-card-foot">
+            <div class="car-price mono">2 140 000 ₽<span>в кредит от 28 900 ₽/мес</span></div>
+            <button class="car-more" aria-label="Подробнее о Korvel SE Sedan">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C9CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="car-card reveal reveal-stagger" style="--delay:80ms;">
+        <div class="car-card-top">
+          <span class="car-tag">Хит продаж</span>
+          <svg viewBox="0 0 300 130" fill="none">
+            <path d="M16 92 C18 72 36 58 62 56 L80 42 C92 32 110 28 128 28 H176 C196 28 212 34 222 46 L236 58 C260 62 280 70 284 88 L284 92 C284 97 280 101 275 101 H258" stroke="#8A9097" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="44" y1="101" x2="258" y2="101" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="78" cy="101" r="19" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="232" cy="101" r="19" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <rect x="140" y="40" width="34" height="7" rx="1" fill="#D6FF3F" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="car-card-body">
+          <h3>Atlas X4 Crossover</h3>
+          <div class="sub mono">2022 · АКПП · Полный привод</div>
+          <div class="car-specs-mini">
+            <span>34 700 км</span>
+            <span>211 л.с.</span>
+            <span>1 владелец</span>
+          </div>
+          <div class="car-card-foot">
+            <div class="car-price mono">3 050 000 ₽<span>в кредит от 41 200 ₽/мес</span></div>
+            <button class="car-more" aria-label="Подробнее об Atlas X4 Crossover">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C9CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="car-card reveal reveal-stagger" style="--delay:160ms;">
+        <div class="car-card-top">
+          <svg viewBox="0 0 300 130" fill="none">
+            <path d="M22 90 C24 66 46 50 76 48 L100 36 C109 31 121 28 133 28 H180 C194 28 205 32 214 40 L230 52 C254 56 270 65 273 84 L273 89 C273 94 269 98 264 98 H246" stroke="#8A9097" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="52" y1="98" x2="246" y2="98" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="82" cy="98" r="17" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="226" cy="98" r="17" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <rect x="126" y="38" width="36" height="7" rx="1" fill="#D6FF3F" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="car-card-body">
+          <h3>Sable GT 2.0</h3>
+          <div class="sub mono">2023 · Робот · Бензин</div>
+          <div class="car-specs-mini">
+            <span>18 400 км</span>
+            <span>249 л.с.</span>
+            <span>0 владельцев в РФ</span>
+          </div>
+          <div class="car-card-foot">
+            <div class="car-price mono">3 290 000 ₽<span>в кредит от 44 700 ₽/мес</span></div>
+            <button class="car-more" aria-label="Подробнее о Sable GT 2.0">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C9CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="car-card reveal reveal-stagger" style="--delay:0ms;">
+        <div class="car-card-top">
+          <span class="car-tag new">Электро</span>
+          <svg viewBox="0 0 300 130" fill="none">
+            <path d="M18 90 C20 68 40 54 68 52 L90 38 C100 32 114 29 126 29 H184 C198 29 209 33 218 42 L234 54 C258 58 276 67 280 86 L280 90 C280 95 276 99 271 99 H252" stroke="#8A9097" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="46" y1="99" x2="252" y2="99" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="80" cy="99" r="18" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="228" cy="99" r="18" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <rect x="134" y="39" width="32" height="7" rx="1" fill="#D6FF3F" opacity="0.7"/>
+            <path d="M150 50 l-6 12 h6 l-5 11" stroke="#D6FF3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="car-card-body">
+          <h3>Vellum E1 Electric</h3>
+          <div class="sub mono">2024 · Электро · 480 км запас</div>
+          <div class="car-specs-mini">
+            <span>4 100 км</span>
+            <span>286 л.с.</span>
+            <span>1 владелец</span>
+          </div>
+          <div class="car-card-foot">
+            <div class="car-price mono">4 680 000 ₽<span>в кредит от 63 500 ₽/мес</span></div>
+            <button class="car-more" aria-label="Подробнее о Vellum E1 Electric">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C9CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="car-card reveal reveal-stagger" style="--delay:80ms;">
+        <div class="car-card-top">
+          <svg viewBox="0 0 300 130" fill="none">
+            <path d="M14 92 C16 70 38 56 64 54 L86 40 C97 33 112 30 125 30 H178 C194 30 207 35 217 44 L232 56 C256 60 274 69 278 88 L278 92 C278 97 274 101 269 101 H250" stroke="#8A9097" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="42" y1="101" x2="250" y2="101" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="76" cy="101" r="19" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="224" cy="101" r="19" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <rect x="132" y="41" width="36" height="7" rx="1" fill="#D6FF3F" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="car-card-body">
+          <h3>Harrow Wagon 1.6</h3>
+          <div class="sub mono">2021 · МКПП · Дизель</div>
+          <div class="car-specs-mini">
+            <span>61 200 км</span>
+            <span>116 л.с.</span>
+            <span>2 владельца</span>
+          </div>
+          <div class="car-card-foot">
+            <div class="car-price mono">1 390 000 ₽<span>в кредит от 18 900 ₽/мес</span></div>
+            <button class="car-more" aria-label="Подробнее о Harrow Wagon 1.6">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C9CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="car-card reveal reveal-stagger" style="--delay:160ms;">
+        <div class="car-card-top">
+          <span class="car-tag">Премиум</span>
+          <svg viewBox="0 0 300 130" fill="none">
+            <path d="M12 90 C14 64 40 46 72 44 L98 30 C109 24 124 21 138 21 H190 C206 21 219 26 229 36 L246 50 C266 54 282 64 286 84 L286 90 C286 95 282 99 277 99 H258" stroke="#8A9097" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="42" y1="99" x2="258" y2="99" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="80" cy="99" r="19" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <circle cx="234" cy="99" r="19" fill="#15181C" stroke="#8A9097" stroke-width="2"/>
+            <rect x="148" y="32" width="34" height="7" rx="1" fill="#D6FF3F" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="car-card-body">
+          <h3>Calder Royale 3.0</h3>
+          <div class="sub mono">2023 · АКПП · Полный привод</div>
+          <div class="car-specs-mini">
+            <span>12 800 км</span>
+            <span>340 л.с.</span>
+            <span>1 владелец</span>
+          </div>
+          <div class="car-card-foot">
+            <div class="car-price mono">7 420 000 ₽<span>в кредит от 99 800 ₽/мес</span></div>
+            <button class="car-more" aria-label="Подробнее о Calder Royale 3.0">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C9CDD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="catalog-foot">
+      <a href="#" class="btn-ghost">Показать все 512 автомобилей →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" style="border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:0;">
+  <div class="wrap" style="padding-top:80px;padding-bottom:80px;">
+    <div class="sec-head reveal">
+      <div>
+        <span class="tag">Процесс · 4 шага</span>
+        <h2>От выбора до выезда со стоянки за один день</h2>
+      </div>
+      <p>Большинство клиентов оформляют сделку за 2–3 часа, включая тест-драйв.</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step reveal reveal-stagger" style="--delay:0ms;">
+      <span class="num mono">01</span>
+      <h3>Выбираете машину</h3>
+      <p>Фильтруете каталог по бюджету, кузову и пробегу — или присылаете запрос менеджеру.</p>
+    </div>
+    <div class="step reveal reveal-stagger" style="--delay:80ms;">
+      <span class="num mono">02</span>
+      <h3>Едете на тест-драйв</h3>
+      <p>Приезжаете на площадку или вызываете машину к себе для проверки на месте.</p>
+    </div>
+    <div class="step reveal reveal-stagger" style="--delay:160ms;">
+      <span class="num mono">03</span>
+      <h3>Проверяем документы</h3>
+      <p>Юрист сверяет VIN, историю и обременения, пока вы пьёте кофе в шоуруме.</p>
+    </div>
+    <div class="step reveal reveal-stagger" style="--delay:240ms;">
+      <span class="num mono">04</span>
+      <h3>Оформляете и уезжаете</h3>
+      <p>Договор, страховка и постановка на учёт — всё в одном окне, без отдельных поездок.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="tag">Почему AVTODROM</span>
+        <h2>Доверие считается фактами, а не словами</h2>
+      </div>
+    </div>
+
+    <div class="why">
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z" stroke="#D6FF3F" stroke-width="1.6"/></svg></div>
+          <div><h4>87-точечная диагностика</h4><p>Кузов, подвеска, электрика и двигатель — отчёт прикладывается к каждому объявлению в каталоге.</p></div>
+        </div>
+        <div class="why-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#D6FF3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h4>Юридическая чистота</h4><p>Проверяем VIN по реестрам залогов, арестов и ДТП до того, как машина попадёт на сайт.</p></div>
+        </div>
+        <div class="why-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3-8 4 16 3-8h4" stroke="#D6FF3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h4>Гарантия обмена 14 дней</h4><p>Не подошла — меняем на другую модель из каталога или возвращаем деньги без вопросов.</p></div>
+        </div>
+        <div class="why-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="#D6FF3F" stroke-width="1.6"/><path d="M7 6V4h10v2" stroke="#D6FF3F" stroke-width="1.6"/></svg></div>
+          <div><h4>Трейд-ин за один визит</h4><p>Оценим вашу машину и оформим обмен с доплатой в день обращения, без долгих ожиданий.</p></div>
+        </div>
+      </div>
+
+      <div class="why-panel reveal">
+        <span class="quote-mark">"</span>
+        <p class="quote">Взял Atlas X4 с пробегом — отчёт диагностики совпал с тем, что показал мой мастер на яме. Первый раз покупка авто прошла без сюрпризов.</p>
+        <div class="person">
+          <div class="avatar mono">ДК</div>
+          <div>
+            <div class="name">Дмитрий Ковалёв</div>
+            <div class="role">Клиент, г. Москва</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA STRIP ============ -->
+<section class="cta-strip" style="padding-top:0; padding-bottom:0;">
+  <div class="wrap cta-inner reveal">
+    <h2>Подберём авто под бюджет<br>за 15 минут разговора</h2>
+    <div class="cta-row">
+      <a href="tel:+74951234567" class="btn-cta lg">Заказать звонок</a>
+      <a href="#catalog" class="btn-ghost">Открыть каталог</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contacts">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="#" class="logo" aria-label="AVTODROM">
+          <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
+            <path d="M4 20 L8 11 C9 9 10.5 8 13 8 H19 C21.5 8 23 9 24 11 L28 20" stroke="#D6FF3F" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="2" y="20" width="28" height="6" rx="1" stroke="#C9CDD2" stroke-width="2"/>
+            <circle cx="9" cy="26" r="2.4" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="1.6"/>
+            <circle cx="23" cy="26" r="2.4" fill="#0B0D0F" stroke="#C9CDD2" stroke-width="1.6"/>
+          </svg>
+          AVTODROM
+        </a>
+        <p>Автомобили с пробегом и без — с честной диагностикой и юридической чистотой на каждый экземпляр каталога.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Каталог</h5>
+        <a href="#">Седаны</a>
+        <a href="#">Кроссоверы</a>
+        <a href="#">Спортивные</a>
+        <a href="#">Электромобили</a>
+      </div>
+      <div class="footer-col">
+        <h5>Сервисы</h5>
+        <a href="#">Трейд-ин</a>
+        <a href="#">Кредит и лизинг</a>
+        <a href="#">Доставка по РФ</a>
+        <a href="#">Проверка VIN</a>
+      </div>
+      <div class="footer-col">
+        <h5>Контакты</h5>
+        <p>+7 (495) 123-45-67</p>
+        <p>hello@avtodrom.example</p>
+        <p>Москва, Варшавское ш., 14</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AVTODROM. Все права защищены.</span>
+      <div style="display:flex;gap:20px;">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Публичная оферта</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
